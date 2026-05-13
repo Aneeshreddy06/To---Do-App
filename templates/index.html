@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do App</title>
+</head>
+<style>
+
+body {
+    background: linear-gradient(to bottom, #000, #333);  
+    font-family: Arial;
+    padding: 30px;
+    margin: 0;
+    text-align: center;
+}
+h1 {
+    font-size: 80px;
+    color: white;
+    text-align: center;
+    margin-bottom: 20px;
+}
+input {
+    width: 300px;
+    height: 20px;
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    font-size: 25px;
+}
+
+.add-btn  {
+    background-color: #2ab5ab;
+    color: black;
+    border: none;
+    padding: 20px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: large;
+    
+}
+.add-btn:hover {
+    background-color: #1e7e7e;
+}
+.delete-btn {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: large;
+}
+.delete-btn:hover {
+    background-color: rgb(177, 12, 12);
+}
+.complete-btn {
+    background-color: green;
+    color: white;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: medium;
+}
+.complete-btn:hover {
+    background-color: darkgreen;
+}
+
+ul {
+    list-style: none;
+}
+li {
+    color: white;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: large;
+    margin-top: 20px;
+}
+p {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+</style>
+<body>
+
+    <h1>  To-Do App</h1>
+
+    <form method="POST" action="{{ url_for('home') }}">
+        <input type="text" name="task" placeholder="Enter a task" required>
+        <button class="add-btn" type="submit">Add</button>
+    </form>
+ <p>Tasks Left: {{ remaining }}</p>
+<p>Completed: {{ completed }}</p>
+    <ul>
+        {% for t in tasks %}
+            <li>
+                {% if t.done %}
+    <span style="color: lightgreen;">
+        ✅ {{ loop.index }}. {{ t.text }}
+    </span>
+{% else %}
+    <span>
+        ❌ {{ loop.index }}. {{ t.text }}
+    </span>
+{% endif %}
+                <form method="POST" action="{{ url_for('delete', index=loop.index0) }}" style="display:inline;margin:0;">
+                    <button class="delete-btn" type="submit">Delete</button>
+                    {% if not t.done %}
+<a href="/complete/{{ loop.index0 }}">
+    <button class="complete-btn" type="button">Complete</button>
+</a>
+{% endif %}
+                </form>
+            </li>
+        {% else %}
+            <li>No tasks yet. Add one above.</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
